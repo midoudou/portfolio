@@ -17,13 +17,7 @@ navLinks.forEach(link => {
 });
 
 // Theme toggle
-const themeToggleBtn = document.createElement('button');
-themeToggleBtn.textContent = '🌙';
-themeToggleBtn.className = 'theme-toggle';
-themeToggleBtn.title = 'Toggle Light/Dark Theme';
-
-document.querySelector('.header').appendChild(themeToggleBtn);
-
+const themeToggleBtn = document.querySelector('.theme-toggle');
 const root = document.documentElement;
 let darkMode = false;
 themeToggleBtn.onclick = function() {
@@ -42,3 +36,42 @@ themeToggleBtn.onclick = function() {
         themeToggleBtn.textContent = '🌙';
     }
 };
+
+// Responsive mobile menu
+const menuToggle = document.querySelector('.menu-toggle');
+const navMenu = document.querySelector('.nav-menu');
+
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener('click', () => {
+    const opened = navMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', opened);
+    menuToggle.classList.toggle('open', opened);
+    if (opened) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+  });
+  // Close menu when a link is clicked (on mobile)
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      menuToggle.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+  // Close nav if you tap outside it
+  window.addEventListener('click', (e) => {
+    if (
+      navMenu.classList.contains('open') &&
+      !navMenu.contains(e.target) &&
+      !menuToggle.contains(e.target)
+    ) {
+      navMenu.classList.remove('open');
+      menuToggle.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    }
+  });
+}
