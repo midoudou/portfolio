@@ -1,77 +1,67 @@
-// Smooth scroll for nav links
-const navLinks = document.querySelectorAll('nav a');
-navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (href && href.startsWith('#')) {
-            e.preventDefault();
-            const target = document.querySelector(href);
-            if (target) {
-                window.scrollTo({
-                    top: target.offsetTop - 60,
-                    behavior: 'smooth'
-                });
-            }
-        }
-    });
+// Theme: dark by default, remembers the visitor's choice
+const root = document.documentElement;
+const themeBtn = document.querySelector('.theme-toggle');
+
+function applyTheme(theme) {
+    if (theme === 'light') {
+        root.setAttribute('data-theme', 'light');
+        themeBtn.textContent = '🌙';
+    } else {
+        root.removeAttribute('data-theme');
+        themeBtn.textContent = '☀️';
+    }
+}
+
+let saved = null;
+try { saved = localStorage.getItem('theme'); } catch (e) {}
+const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+applyTheme(saved || (prefersLight ? 'light' : 'dark'));
+
+themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
 });
 
-// Theme toggle
-const themeToggleBtn = document.querySelector('.theme-toggle');
-const root = document.documentElement;
-let darkMode = false;
-themeToggleBtn.onclick = function() {
-    darkMode = !darkMode;
-    if (darkMode) {
-        root.style.setProperty('--white', '#171717');
-        root.style.setProperty('--black', '#fff');
-        root.style.setProperty('--primary-teal', '#263738');
-        root.style.setProperty('--soft-cream', '#323232');
-        themeToggleBtn.textContent = '☀️';
-    } else {
-        root.style.setProperty('--white', '#fff');
-        root.style.setProperty('--black', '#171717');
-        root.style.setProperty('--primary-teal', '#729e9d');
-        root.style.setProperty('--soft-cream', '#e2c6bb');
-        themeToggleBtn.textContent = '🌙';
-    }
-};
-
-// Responsive mobile menu
+// Mobile menu
 const menuToggle = document.querySelector('.menu-toggle');
 const navMenu = document.querySelector('.nav-menu');
 
-if (menuToggle && navMenu) {
-  menuToggle.addEventListener('click', () => {
+function closeMenu() {
+    navMenu.classList.remove('open');
+    menuToggle.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+menuToggle.addEventListener('click', () => {
     const opened = navMenu.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', opened);
     menuToggle.classList.toggle('open', opened);
-    if (opened) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-  });
-  // Close menu when a link is clicked (on mobile)
-  navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('open');
-      menuToggle.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', false);
-      document.body.style.overflow = '';
-    });
-  });
-  // Close nav if you tap outside it
-  window.addEventListener('click', (e) => {
-    if (
-      navMenu.classList.contains('open') &&
-      !navMenu.contains(e.target) &&
-      !menuToggle.contains(e.target)
-    ) {
-      navMenu.classList.remove('open');
-      menuToggle.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', false);
-      document.body.style.overflow = '';
-    }
-  });
+    menuToggle.setAttribute('aria-expanded', String(opened));
+});
+
+navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+document.addEventListener('click', (e) => {
+    if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+});
+
+// Highlight the current section in the nav
+const sections = document.querySelectorAll('main section[id]');
+const links = document.querySelectorAll('.nav-menu a');
+
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                links.forEach(a => {
+                    a.style.color = a.getAttribute('href') === '#' + entry.target.id ? 'var(--accent)' : '';
+                });
+            }
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => observer.observe(s));
 }
