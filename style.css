@@ -150,12 +150,30 @@ main {
 
 /* Hero */
 .hero {
+    position: relative;
     display: grid;
     grid-template-columns: 1.4fr 0.8fr;
     align-items: center;
     gap: 3rem;
     padding: 5rem 0 1rem;
+    isolation: isolate;
 }
+
+/* 3D layer: full width of the page, sits behind the text */
+.hero-canvas {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+.hero-text, .hero-photo { position: relative; z-index: 1; }
+
 .eyebrow {
     font-family: var(--mono);
     color: var(--accent);
