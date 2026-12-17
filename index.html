@@ -38,6 +38,7 @@
 
     <main id="top">
         <section id="about" class="hero">
+            <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
             <div class="hero-text">
                 <p class="eyebrow">Hi, I'm</p>
                 <h1>Abdel Koudous Daamouche</h1>
@@ -82,11 +83,12 @@
                         <h3>This portfolio</h3>
                         <span class="tag">Open source</span>
                     </div>
-                    <p>A responsive, accessible personal site with a dark and light theme that remembers your choice, smooth scrolling and a mobile menu. No frameworks, just HTML, CSS and JavaScript.</p>
+                    <p>A responsive, accessible personal site with a dark and light theme that remembers your choice, smooth scrolling, a mobile menu and a 3D parallax hero built with Three.js.</p>
                     <ul class="chips">
                         <li>HTML</li>
                         <li>CSS</li>
                         <li>JavaScript</li>
+                        <li>Three.js</li>
                     </ul>
                     <a class="card-link" href="https://github.com/midoudou/portfolio" target="_blank" rel="noopener">View on GitHub →</a>
                 </article>
@@ -172,6 +174,8 @@
     <footer>
         &copy; 2026 Abdel Koudous Daamouche
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <script src="script.js"></script>
+    <script src="hero3d.js"></script>
 </body>
 </html>
