@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,15 +18,20 @@
         </a>
         <nav id="main-nav" class="nav-menu" aria-label="Main">
             <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#about" data-i18n="nav.about">About</a></li>
+                <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+                <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+                <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+                <li><a href="#education" data-i18n="nav.education">Education</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
         </nav>
         <div class="header-actions">
+            <div class="lang-switch" role="group" aria-label="Language">
+                <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                <button type="button" class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+                <button type="button" class="lang-btn" data-lang="ar" aria-label="العربية">عربي</button>
+            </div>
             <button class="theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme">☀️</button>
             <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
                 <span class="bar"></span>
@@ -39,19 +44,19 @@
     <main id="top">
         <section id="about" class="hero">
             <div class="hero-text">
-                <p class="eyebrow">Hi, I'm</p>
+                <p class="eyebrow" data-i18n="hero.eyebrow">Hi, I'm</p>
                 <h1>Abdel Koudous Daamouche</h1>
-                <h2 class="role">Software Engineer <span class="accent">&amp; Full-Stack Web Developer</span></h2>
-                <p class="lead">I build fast, clean web apps and online stores. With a software engineering degree, hands-on sales experience and my own e-commerce business, I connect code with real customers.</p>
+                <h2 class="role"><span data-i18n="hero.role">Software Engineer</span> <span class="accent" data-i18n="hero.role2">&amp; Full-Stack Web Developer</span></h2>
+                <p class="lead" data-i18n="hero.lead">I build fast, clean web apps and online stores. With a software engineering degree, hands-on sales experience and my own e-commerce business, I connect code with real customers.</p>
                 <div class="hero-actions">
-                    <a class="btn btn-primary" href="#projects">View my work</a>
-                    <a class="btn btn-ghost" href="resume-cv-EG.jpg" target="_blank" rel="noopener">Download CV</a>
-                    <a class="btn btn-ghost" href="#contact">Contact me</a>
+                    <a class="btn btn-primary" href="#projects" data-i18n="hero.work">View my work</a>
+                    <a class="btn btn-ghost" href="resume-cv-EG.jpg" target="_blank" rel="noopener" data-i18n="hero.cv">Download CV</a>
+                    <a class="btn btn-ghost" href="#contact" data-i18n="hero.contact">Contact me</a>
                 </div>
                 <ul class="hero-meta">
-                    <li>📍 Mila, Algeria</li>
-                    <li>🗣️ Arabic · English · French</li>
-                    <li>🟢 Open to opportunities</li>
+                    <li data-i18n="hero.location">📍 Mila, Algeria</li>
+                    <li data-i18n="hero.langs">🗣️ Arabic · English · French</li>
+                    <li data-i18n="hero.open">🟢 Open to opportunities</li>
                 </ul>
             </div>
             <div class="hero-photo">
@@ -60,67 +65,67 @@
         </section>
 
         <section id="projects" class="block">
-            <h2 class="section-title"><span class="slash">/</span> Projects</h2>
+            <h2 class="section-title"><span class="slash">/</span> <span data-i18n="projects.title">Projects</span></h2>
             <div class="cards">
                 <article class="card">
                     <div class="card-top">
                         <h3>shopmy</h3>
-                        <span class="tag">Live store</span>
+                        <span class="tag" data-i18n="p1.tag">Live store</span>
                     </div>
-                    <p>An Arabic, right-to-left landing page for an Algerian online store. It has a cash-on-delivery order form with full name, phone, wilaya and baladiya, built for fast mobile checkout.</p>
+                    <p data-i18n="p1.text">An Arabic, right-to-left landing page for an Algerian online store. It has a cash-on-delivery order form with full name, phone, wilaya and baladiya, built for fast mobile checkout.</p>
                     <ul class="chips">
                         <li>Next.js</li>
                         <li>JavaScript</li>
                         <li>Vercel</li>
                         <li>RTL / Arabic</li>
                     </ul>
-                    <a class="card-link" href="https://github.com/midoudou/shopmy-" target="_blank" rel="noopener">View on GitHub →</a>
+                    <a class="card-link" href="https://github.com/midoudou/shopmy-" target="_blank" rel="noopener" data-i18n="card.link">View on GitHub →</a>
                 </article>
 
                 <article class="card">
                     <div class="card-top">
-                        <h3>This portfolio</h3>
-                        <span class="tag">Open source</span>
+                        <h3 data-i18n="p2.name">This portfolio</h3>
+                        <span class="tag" data-i18n="p2.tag">Open source</span>
                     </div>
-                    <p>A responsive, accessible personal site with a dark and light theme that remembers your choice, smooth scrolling and a mobile menu. No frameworks, just HTML, CSS and JavaScript.</p>
+                    <p data-i18n="p2.text">A responsive, accessible personal site with a dark and light theme, three languages, smooth scrolling and a mobile menu. No frameworks, just HTML, CSS and JavaScript.</p>
                     <ul class="chips">
                         <li>HTML</li>
                         <li>CSS</li>
                         <li>JavaScript</li>
                     </ul>
-                    <a class="card-link" href="https://github.com/midoudou/portfolio" target="_blank" rel="noopener">View on GitHub →</a>
+                    <a class="card-link" href="https://github.com/midoudou/portfolio" target="_blank" rel="noopener" data-i18n="card.link">View on GitHub →</a>
                 </article>
             </div>
         </section>
 
         <section id="experience" class="block">
-            <h2 class="section-title"><span class="slash">/</span> Experience</h2>
+            <h2 class="section-title"><span class="slash">/</span> <span data-i18n="exp.title">Experience</span></h2>
             <div class="timeline">
                 <div class="timeline-item">
-                    <h3>Pre-seller <span class="at">· Hamoud Boualem</span></h3>
-                    <p class="when">DD system · Algeria</p>
-                    <p>Visit clients, take and manage orders, and build lasting relationships in the field. This work sharpened my communication, negotiation and time-management skills.</p>
+                    <h3><span data-i18n="e1.title">Pre-seller</span> <span class="at" data-i18n="e1.at">· Hamoud Boualem</span></h3>
+                    <p class="when" data-i18n="e1.when">DD system · Algeria</p>
+                    <p data-i18n="e1.text">Visit clients, take and manage orders, and build lasting relationships in the field. This work sharpened my communication, negotiation and time-management skills.</p>
                 </div>
                 <div class="timeline-item">
-                    <h3>Founder &amp; Developer <span class="at">· shopmy</span></h3>
-                    <p class="when">Own online store</p>
-                    <p>Run my own store from product selection to the website. I designed and built the Arabic landing page and the order flow myself.</p>
+                    <h3><span data-i18n="e2.title">Founder &amp; Developer</span> <span class="at" data-i18n="e2.at">· shopmy</span></h3>
+                    <p class="when" data-i18n="e2.when">Own online store</p>
+                    <p data-i18n="e2.text">Run my own store from product selection to the website. I designed and built the Arabic landing page and the order flow myself.</p>
                 </div>
                 <div class="timeline-item">
-                    <h3>Volunteer <span class="at">· Velveral Foods Inc.</span></h3>
-                    <p class="when">Community work</p>
-                    <p>Took part in collections to distribute supplies to low-income schools.</p>
+                    <h3><span data-i18n="e3.title">Volunteer</span> <span class="at" data-i18n="e3.at">· Velveral Foods Inc.</span></h3>
+                    <p class="when" data-i18n="e3.when">Community work</p>
+                    <p data-i18n="e3.text">Took part in collections to distribute supplies to low-income schools.</p>
                 </div>
             </div>
         </section>
 
         <section id="skills" class="block">
-            <h2 class="section-title"><span class="slash">/</span> Skills</h2>
+            <h2 class="section-title"><span class="slash">/</span> <span data-i18n="skills.title">Skills</span></h2>
             <div class="skill-groups">
                 <div class="skill-group">
-                    <h3>Development</h3>
+                    <h3 data-i18n="sk.dev">Development</h3>
                     <ul class="chips">
-                        <li>Full-stack web development</li>
+                        <li data-i18n="sk.dev1">Full-stack web development</li>
                         <li>JavaScript</li>
                         <li>Next.js</li>
                         <li>HTML &amp; CSS</li>
@@ -129,49 +134,50 @@
                     </ul>
                 </div>
                 <div class="skill-group">
-                    <h3>Professional</h3>
+                    <h3 data-i18n="sk.pro">Professional</h3>
                     <ul class="chips">
-                        <li>Sales &amp; negotiation</li>
-                        <li>Customer relations</li>
-                        <li>Microsoft Word, Excel, PowerPoint</li>
+                        <li data-i18n="sk.pro1">Sales &amp; negotiation</li>
+                        <li data-i18n="sk.pro2">Customer relations</li>
+                        <li data-i18n="sk.pro3">Microsoft Word, Excel, PowerPoint</li>
                     </ul>
                 </div>
                 <div class="skill-group">
-                    <h3>Languages</h3>
+                    <h3 data-i18n="sk.lang">Languages</h3>
                     <ul class="chips">
-                        <li>Arabic · Native</li>
-                        <li>English · Advanced</li>
-                        <li>French · Advanced</li>
+                        <li data-i18n="sk.lang1">Arabic · Native</li>
+                        <li data-i18n="sk.lang2">English · Advanced</li>
+                        <li data-i18n="sk.lang3">French · Advanced</li>
                     </ul>
                 </div>
             </div>
         </section>
 
         <section id="education" class="block">
-            <h2 class="section-title"><span class="slash">/</span> Education</h2>
+            <h2 class="section-title"><span class="slash">/</span> <span data-i18n="edu.title">Education</span></h2>
             <div class="timeline">
                 <div class="timeline-item">
-                    <h3>Licence degree <span class="at">· Software Engineering</span></h3>
-                    <p class="when">2017 – 2020 · Abdelhamid Mehri Constantine University</p>
-                    <p>New Information and Communication Technologies.</p>
+                    <h3><span data-i18n="ed1.title">Licence degree</span> <span class="at" data-i18n="ed1.at">· Software Engineering</span></h3>
+                    <p class="when" data-i18n="ed1.when">2017 – 2020 · Abdelhamid Mehri Constantine University</p>
+                    <p data-i18n="ed1.text">New Information and Communication Technologies.</p>
                 </div>
             </div>
         </section>
 
         <section id="contact" class="block contact">
-            <h2 class="section-title"><span class="slash">/</span> Contact</h2>
-            <p class="lead">Looking for a developer, or want to talk about a project? Send me a message.</p>
+            <h2 class="section-title"><span class="slash">/</span> <span data-i18n="contact.title">Contact</span></h2>
+            <p class="lead" data-i18n="contact.lead">Looking for a developer, or want to talk about a project? Send me a message.</p>
             <div class="hero-actions">
                 <a class="btn btn-primary" href="mailto:mdaamouche8@hotmail.com">mdaamouche8@hotmail.com</a>
                 <a class="btn btn-ghost" href="https://github.com/midoudou" target="_blank" rel="noopener">GitHub</a>
             </div>
-            <p class="small">Based in Mila, Algeria · Available for remote work</p>
+            <p class="small" data-i18n="contact.small">Based in Mila, Algeria · Available for remote work</p>
         </section>
     </main>
 
-    <footer>
+    <footer data-i18n="footer">
         &copy; 2026 Abdel Koudous Daamouche
     </footer>
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
