@@ -1,3 +1,38 @@
+// Language: English, French, Arabic. Remembers the visitor's choice
+const langButtons = document.querySelectorAll('.lang-btn');
+
+function applyLang(lang) {
+    if (!translations[lang]) lang = 'en';
+    const dict = translations[lang];
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = dict.title;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+
+    langButtons.forEach(btn => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+    });
+}
+
+let savedLang = null;
+try { savedLang = localStorage.getItem('lang'); } catch (e) {}
+const browserLang = (navigator.language || 'en').slice(0, 2);
+applyLang(savedLang || (translations[browserLang] ? browserLang : 'en'));
+
+langButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        applyLang(btn.dataset.lang);
+        try { localStorage.setItem('lang', btn.dataset.lang); } catch (e) {}
+    });
+});
+
 // Theme: dark by default, remembers the visitor's choice
 const root = document.documentElement;
 const themeBtn = document.querySelector('.theme-toggle');
