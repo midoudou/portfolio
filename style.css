@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Cairo:wght@400;600;700;800&display=swap');
 
 :root {
     --bg: #0d1117;
@@ -100,6 +100,30 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 .header-actions { display: flex; align-items: center; gap: 0.6rem; }
+
+/* Language switcher */
+.lang-switch {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface);
+}
+.lang-btn {
+    height: 38px;
+    min-width: 40px;
+    padding: 0 0.6rem;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+.lang-btn:hover { color: var(--text); background: var(--surface-2); }
+.lang-btn.active { background: var(--accent); color: var(--accent-ink); }
 
 .theme-toggle,
 .menu-toggle {
@@ -341,6 +365,31 @@ footer {
 
 :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
 
+/* Arabic / right-to-left */
+:root[lang="ar"] body {
+    font-family: 'Cairo', 'Inter', system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+}
+:root[dir="rtl"] .hero h1 { letter-spacing: 0; }
+:root[dir="rtl"] .eyebrow,
+:root[dir="rtl"] .section-title,
+:root[dir="rtl"] .card h3,
+:root[dir="rtl"] .when,
+:root[dir="rtl"] .chips li {
+    font-family: 'Cairo', var(--mono);
+}
+:root[dir="rtl"] .skill-group h3 { letter-spacing: 0; text-transform: none; }
+:root[dir="rtl"] .timeline {
+    padding-left: 0;
+    padding-right: 1.6rem;
+    border-left: 0;
+    border-right: 2px solid var(--border);
+}
+:root[dir="rtl"] .timeline-item::before {
+    left: auto;
+    right: calc(-1.6rem - 7px);
+}
+:root[dir="rtl"] .chips li { direction: rtl; }
+
 /* Mobile */
 @media (max-width: 820px) {
     .hero {
@@ -374,6 +423,7 @@ footer {
     }
     .nav-menu ul { flex-direction: column; gap: 0.25rem; }
     .nav-menu a { padding: 0.9rem 1rem; font-size: 1.05rem; }
+    .lang-btn { min-width: 34px; padding: 0 0.45rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
